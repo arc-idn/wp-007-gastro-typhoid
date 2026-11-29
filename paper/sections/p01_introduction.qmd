@@ -1,0 +1,56 @@
+# Introduction {#sec-intro}
+
+## Typhoid fever and other enteric infections in Indonesia {#sec-intro-disease}
+
+**Typhoid and paratyphoid fever remain a major cause of illness in low- and middle-income countries.** The Global Burden of Disease Study estimated `r N$gbd_cases$text` cases of typhoid and paratyphoid fever worldwide in 2017, with a case fatality of `r N$gbd_cfr$text` [@gbd2019]. A population-based study at a Jakarta site in Indonesia measured annual typhoid incidence of `r N$ochiai_inc$text` per 100,000 person-years among children aged 5 to 15 years. The Jakarta site's incidence was higher than at sites in China and Viet Nam and lower than at sites in India and Pakistan [@ochiai2008]. Over two years, a census-based surveillance study in North Jakarta detected `r N$punjabi_cases$text` laboratory-confirmed cases of enteric fever among `r N$punjabi_pop$text` residents, with `r N$punjabi_typhoid$text` cases of typhoid fever and the rest paratyphoid fever. Children aged 5 to 20 years had the largest typhoid burden [@punjabi2013]. Risk factors differ by organism. Paratyphoid fever was associated with street-vendor food and flooding, and typhoid fever mostly with household factors [@vollaard2004]. Hospital reports from Jakarta between 2017 and 2023 documented `r N$mujiyanto_cases$text` typhoid cases and showed a clear seasonal pattern linked to rainfall [@mujiyanto2025].
+
+**Other enteric infections are much more common than typhoid fever.** Diarrhoea ranked eighth among causes of death worldwide in 2016, and unsafe water and unsafe sanitation were among the leading risk factors [@gbd2018diarrhoea]. In the tenth revision of the International Classification of Diseases (ICD-10), the chapter on intestinal infectious diseases runs from A00 to A09. Typhoid and paratyphoid fevers form category A01, cholera is A00, and category A09 covers other gastroenteritis and colitis of infectious and unspecified origin [@whoicd10]. The paper defines enteric infections as A01 to A09, excluding cholera. Claims coded A09 name no organism, so unspecified gastroenteritis is the largest group of enteric care in claims and the main comparison group for typhoid and paratyphoid fever.
+
+## Why diagnosis, severity and payment matter {#sec-intro-care}
+
+**A diagnosis code on a claim is not a laboratory result.** Against bone marrow culture, blood culture has a sensitivity of `r N$antillon_sens$text` for typhoid and paratyphoid fever. Sensitivity is lower after prior antibiotic use and after the first week of symptoms [@antillon2018]. In eight Indonesian hospitals, blood culture or PCR confirmed only `r N$nurm_conf$text` of `r N$nurm_n$text` patients with a clinical diagnosis of enteric fever, and serological tests tended to over-diagnose [@nurmawati2024]. Clinicians in Indonesia rely on the clinical picture and serological tests because blood culture and PCR are hard to access. The true burden is probably under-reported [@yonatan2025]. Claims coded as typhoid and paratyphoid fever therefore describe a recorded diagnosis, not confirmed disease.
+
+**Severity and death are rare but unequal events.** A global review of non-surgical studies estimated a pooled case fatality of `r N$march_cfr$text` for Asia and found complications in `r N$march_comp$text` of confirmed patients [@marchello2020]. Multidrug-resistant organisms and the replacement of typhoid by paratyphoid fever in parts of Asia complicate treatment and prevention [@wain2015]. The World Health Organization (WHO) issued 2018 recommendations on using typhoid conjugate vaccines in vaccination programmes [@who2019vaccine]. In a randomised trial of children in Nepal, one dose of the vaccine had an efficacy of `r N$shakya_eff$text` against blood culture-confirmed typhoid fever over two years [@shakya2021]. Access to safe water offers a second route to prevention [@mogasale2014].
+
+**Payment is a third concern because families and insurers share the cost.** A community study in five Asian countries estimated the cost of a hospitalised case of typhoid fever in North Jakarta at USD `r N$poulos_cost$text`. Families bore most of the cost of hospitalised cases where costs were highest [@poulos2011]. A national insurer sees only the costs recorded on claims. The paper reports the verified hospital amount by year, setting and diagnosis group. The total excludes primary-care capitation and household costs.
+
+## What insurance claims can show {#sec-intro-claims}
+
+**The national insurance scheme gives a nationwide view of recorded care.** The national health insurance scheme, *Jaminan Kesehatan Nasional* (JKN), began in 2014 and is the largest single-payer scheme in the world [@agustina2019]. BPJS Kesehatan, the agency running JKN, releases claims for a 1% sample of insured people. About `r N$fatimah_reg$text` of the population were registered by December 2023 [@fatimah2025]. The claims describe who reaches a facility filing a claim, recorded diagnoses, subsequent services, hospital outcomes and the amount paid. Claims contain neither laboratory results nor dates of onset, and the sample has little socioeconomic information [@fatimah2025].
+
+**The paper describes service use, not disease occurrence.** An ill person appears in claims only if the person reaches a covered facility. A person given a different diagnosis appears under another code. Every count in the paper therefore measures recorded service use. Weighted counts are projections to all JKN members, and the paper labels counts in the sample as such.
+
+## Research questions {#sec-rq}
+
+The paper addresses eight research questions (@tbl-rq) covering the size of the population served and sensitivity to the case definition, service use across the pandemic years, characteristics and locations of people served, care levels, hospital admissions, recorded outcomes and conditions, hospital payments, and estimate reliability. Chapter 2 explains what each question should show in claims and why.
+
+```{r}
+#| label: tbl-rq
+#| tbl-cap: "Research questions and the evidence used for each"
+# The eight research questions of the paper and the section of Results that answers each.
+tab(data.frame(
+  RQ = paste0("RQ", 1:8),
+  `Research question` = c(
+    "How many people were served for typhoid and paratyphoid fever and for other enteric infections each year, and how much does the count depend on the definition of a case?",
+    "How did the use of primary care, hospital outpatient care and inpatient care change over 2015-2024, including the pandemic years?",
+    "Who are the people served, by age, sex, membership segment and province?",
+    "Which care levels do the people served use, how often do they return, and how often does a hospital record show a link to primary care?",
+    "What do hospital admissions look like: number, severity, type of hospital, length of stay and closely spaced admissions?",
+    "Which outcomes and which other conditions are recorded on the hospital records of people with typhoid and paratyphoid fever?",
+    "How large are the hospital payments, which settings and diagnosis groups carry them, and what explains the change since 2019?",
+    "How far can the estimates be trusted, given the weights, missing characteristics, missing member counts and the reconciliation with the earlier extraction?"),
+  `Evidence in Chapter 5` = c(
+    "@sec-rq1: served people per year, diagnosis fields, definition and subcodes, composition of the served population",
+    "@sec-rq2: contacts by setting, hospital diagnostic mix, change against 2019",
+    "@sec-rq3: age, sex, membership, provinces",
+    "@sec-rq4: primary-care mix, overlap between care levels, linkage, contacts per person, repeat contacts, inpatient contact",
+    "@sec-rq5: admissions, severity, ownership, stay, intervals between admissions",
+    "@sec-rq6: case fatality by year, diagnosis, age, severity and membership; co-recorded conditions",
+    "@sec-rq7: yearly and per-record payments, setting, diagnosis group, volume and payment components",
+    "@sec-rq8: weight dispersion and caps, within-year weights, completeness, member counts, rate per member, reconciliation"),
+  check.names = FALSE))
+```
+
+*Note.* Each result states the unit as people served, claim records or inpatient records. *Source:* this study.
+
+All population figures are weighted national projections using the regular sample and sample weight PSTV15. Counts of people and records in the sample are labelled accordingly. The paper describes the population served by JKN, not the burden of enteric infection in the community.

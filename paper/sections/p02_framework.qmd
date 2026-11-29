@@ -1,0 +1,61 @@
+# Conceptual framework and hypotheses {#sec-framework}
+
+A person with an enteric infection appears in JKN claims only after four steps, from exposure and infection through illness and care seeking, testing and diagnosis, and the coding and payment of a covered service (@fig-framework). Claims therefore reflect how many people fall ill, how many reach a facility that files claims, the diagnosis code the facility records, and what lies outside claims altogether. The hypotheses state the patterns expected in claims if the account of enteric care in @sec-intro is accurate and identify where each pattern would appear (@tbl-hypotheses). The hypotheses were written after earlier results from the same data were seen, to guide interpretation of the results. The hypotheses are not pre-registered. Each hypothesis is tested descriptively, without estimation.
+
+```{r}
+#| label: fig-framework
+#| fig-cap: "**Conceptual framework: from exposure to a claim, what claims record at each step and what lies outside claims.** The diagram is conceptual and no arrow was estimated. The upper row is the pathway of a person with an enteric infection, the dashed lines lead to what claims record at that step, and the hypotheses H1 to H7 above each step are stated in @tbl-hypotheses. Sources: published studies of typhoid fever in Jakarta [@vollaard2004; @punjabi2013] and of diagnosis [@antillon2018; @nurmawati2024]; framework developed for this paper."
+#| fig-width: 8
+#| fig-height: 5
+f_framework()
+```
+
+**Recorded care should fall during the pandemic and then recover (H1).** Services and care seeking were disrupted in 2020 and 2021. The number of patients with cardiovascular claims at JKN referral facilities fell by `r N$nugraheni_fall$text` from 2019 to 2020 [@nugraheni2023]. Contacts for enteric infections should therefore fall in primary care, hospital outpatient care and inpatient care in 2020 and 2021, then recover. Whether recovery exceeds the 2019 level depends on enrolment, care seeking and coding. Claims cannot separate enrolment, care seeking and coding.
+
+**School-age children and young adults dominate typhoid fever (H2).** Surveillance in Jakarta found the largest typhoid burden among children aged 5 to 20 years [@punjabi2013; @ochiai2008]. Claims for typhoid and paratyphoid fever should show a larger share of school-age children than claims for unspecified gastroenteritis, a condition affecting all ages, including infants and older adults.
+
+**Typhoid fever is expected to be managed in hospital more often than gastroenteritis (H3).** Enteric fever is a prolonged febrile illness requiring tests and clinical review, whereas gastroenteritis is often managed at home or in primary care. The typhoid and paratyphoid group should show more hospital contact and a longer stay than the group with unspecified gastroenteritis. Most hospital records should show no link to a primary-care contact because claims rarely have a completed linkage field.
+
+**Recorded death should vary with severity and age (H4).** Case fatality in hospital should be low in the whole typhoid and paratyphoid group, on the order of 1% or lower [@marchello2020; @gbd2019]. Fatality should rise with the severity category and with age. Because the unspecified group includes older patients with other illnesses, the unspecified group should not show a lower fatality than the typhoid group.
+
+**Inpatient records should carry the hospital payment (H5).** A hospitalised case costs far more than an outpatient case [@poulos2011]. Inpatient records should therefore account for almost all of the verified hospital amount, and mean payment per record should differ widely between inpatient and outpatient settings.
+
+**Coding follows the clinical picture, not the organism (H6).** Paratyphoid fever accounted for one quarter of culture-confirmed enteric fever in North Jakarta [@punjabi2013], and clinical diagnosis in Indonesian hospitals is often unconfirmed [@nurmawati2024; @yonatan2025]. Paratyphoid subcodes should therefore be much rarer in claims than one quarter of the typhoid group; unspecified gastroenteritis should be the largest group of enteric records.
+
+**Weighted totals depend on the largest weights, and shares do not (H7).** Wide variation in the sample weight makes a weighted total sensitive to a few records. Capping the largest weights should lower the totals but leave the composition by diagnosis group nearly unchanged. Missing characteristics and missing member counts limit the comparisons claims can support.
+
+```{r}
+#| label: tbl-hypotheses
+#| tbl-cap: "Hypotheses, expected patterns in claims, and where each would appear in the data available now and in data not yet available"
+# The seven hypotheses of the paper, the pattern each expects in claims, the section that tests it and the data that would test it better.
+tab(data.frame(
+  Hypothesis = c("H1. Pandemic and recovery", "H2. School-age children", "H3. Hospital management", "H4. Severity and age", "H5. Inpatient payment",
+                 "H6. Coding follows the clinical picture", "H7. Weights and shares"),
+  `Expected pattern in claims` = c(
+    "A fall in 2020 and 2021 in every care setting and a recovery afterwards",
+    "A larger share of children aged 5 to 17 years among typhoid and paratyphoid fever than among unspecified gastroenteritis",
+    "More hospital contact and a longer stay for typhoid and paratyphoid fever; rare links to primary care",
+    "Case fatality of about 1% or lower in the typhoid group; higher with severity and age; not lower in the unspecified group",
+    "Almost all hospital payment on inpatient records; large gap in mean payment between settings",
+    "Rare paratyphoid subcodes; unspecified gastroenteritis the largest group",
+    "Totals fall when the largest weights are capped; composition stays nearly the same"),
+  `Where it appears in the data available now` = c(
+    "@sec-rq2 (contacts, index against 2019)",
+    "@sec-rq3 (age composition)",
+    "@sec-rq4 (care levels), @sec-rq5 (stay), @sec-rq6 (fatality)",
+    "@sec-rq6 (fatality by age and severity)",
+    "@sec-rq7 (payment by setting, per record)",
+    "@sec-rq1 (subcodes, diagnosis fields), @sec-rq2 (hospital mix)",
+    "@sec-rq8 (weight dispersion and caps)"),
+  `Data not yet available that would show it better` = c(
+    "Monthly claims and facility closures during the pandemic",
+    "Population by age for each year, to give rates by age",
+    "Episode dates linking primary care and hospital; referral rules",
+    "Laboratory confirmation and clinical severity at admission; deaths after discharge",
+    "Tariff and cost per case; capitation attributable to enteric care",
+    "Linked laboratory results for a sample of coded records",
+    "Sample design variables and clusters for design-based variance"),
+  check.names = FALSE))
+```
+
+*Note.* H1 to H7 follow the pathway order in @fig-framework. The framework was developed for the paper from the sources cited in the text. *Source:* this study.

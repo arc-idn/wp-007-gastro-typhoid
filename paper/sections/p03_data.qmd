@@ -1,0 +1,72 @@
+# Data {#sec-data}
+
+## Source and sample {#sec-design}
+
+**The paper uses the regular 1% sample of BPJS Kesehatan claims.** The regular sample was chosen over an enriched disease file because annual service use is a main quantity of interest. The sample contains hospital claims, primary-care claims and a member file for 2015 to 2024. The sample weight PSTV15 projects each record to all JKN members. The sample data are described in detail elsewhere [@fatimah2025]. Over the ten years, the sample contained `r N$rec_hosp$text` hospital records and `r N$rec_prim$text` primary-care records, for a total of `r N$rec_all$text` records for `r N$rec_persons$text` different people. The claims were released only as summary cells, and a cell built from fewer than 10 source records is withheld. @tbl-sources lists the source tables and coverage years.
+
+```{r}
+#| label: tbl-sources
+#| tbl-cap: "Source tables and the years each covers"
+# Source systems and available periods (the extraction manifest of the aggregate cells).
+tab(data.frame(
+  Source = c("Hospital claims (FKRTL, hospital care)", "Primary-care claims (FKTP, primary care)", "Member file (annual denominator)"),
+  `Source tables` = c("Hospital claims of the regular sample", "Seven period-specific tables of primary-care claims", "Member table of the regular sample"),
+  Years = c("2015-2024", "2015-2024", "2021-2024"), check.names = FALSE))
+```
+
+*Note.* FKTP, *Fasilitas Kesehatan Tingkat Pertama*; FKRTL, *Fasilitas Kesehatan Rujukan Tingkat Lanjut*. *Source:* BPJS Kesehatan Sample Data, regular sample; this study.
+
+## Case definition and diagnosis groups {#sec-case}
+
+**A person or record qualifies as a case if any diagnosis field contains an enteric diagnosis code.** A hospital record qualifies if a code from A01 to A09 appears in any of five diagnosis fields (FKL15A, FKL16, FKL17A, FKL18 or the list of secondary diagnoses SDX). A primary-care record qualifies based on the facility diagnosis fields FKP14A and FKP15, where the table includes the fields. Codes are read in uppercase without the dot, so A01.0 and A010 count alike. The definition excludes cholera (A00) and records with symptoms only. The paper infers no laboratory result, culture or clinical review from a claim (@tbl-case).
+
+**The three diagnosis groups are mutually exclusive, with priority given to typhoid and paratyphoid fever.** Any A01 code places a record or person in the typhoid and paratyphoid group. Of the remaining records, any with an A09 code belong to the unspecified gastroenteritis group, and the rest form the group of other specified enteric infections. Classification by person uses the union of all codes recorded during the year. The A01 family covers typhoid fever (A01.0) and paratyphoid fever (A01.1 to A01.4). The sensitivity analyses keep overlapping flags to show the effect of the priority rule.
+
+```{r}
+#| label: tbl-case
+#| tbl-cap: "Diagnostic scope and the role of each group"
+# Diagnostic scope of the analysis and the role of each code range.
+tab(data.frame(
+  Codes = c("A01", "A01.0", "A01.1 to A01.4", "A02 to A08", "A09", "A00"),
+  Meaning = c("Typhoid and paratyphoid fever", "Typhoid fever coding label", "Paratyphoid fever coding labels", "Other specified enteric infections",
+              "Unspecified gastroenteritis", "Cholera"),
+  Role = c("Focus of the paper", "Narrower definition", "Separate subcode flags", "Comparison group", "Comparison group", "Outside the definition"),
+  check.names = FALSE))
+```
+
+*Note.* Codes follow the tenth revision of the International Classification of Diseases [@whoicd10]. *Source:* this study.
+
+## Units and measures {#sec-measures}
+
+**The paper names the unit of each result and keeps units separate.** A claim record is one row of a source table. An inpatient record is a hospital record with the inpatient setting code, while an outpatient record has the outpatient setting code. A person-year is one person seen at least once in a calendar year. Annual counts of people cannot be added to count different people over ten years. Age, calculated as service year minus birth year, is grouped as under 1, 1 to 4, 5 to 17, 18 to 59 and 60 years and over. Sex, membership segment and province in the 2024 table of people come from the earliest dated record in the extraction (@tbl-units).
+
+```{r}
+#| label: tbl-units
+#| tbl-cap: "Units of counting and the limit of each"
+# Units of counting used in the results and the limit that applies to each.
+tab(data.frame(
+  Unit = c("Claim record", "Inpatient record", "Person-year", "Person in 2024"),
+  Counting = c("Every qualifying source row", "Qualifying hospital row with the inpatient setting code", "Once per person within a calendar year", "Once per person during 2024"),
+  Limit = c("Not necessarily a separate illness episode", "Not a validated admission episode", "Cannot be added into different people over ten years", "Not a population at risk"),
+  check.names = FALSE))
+```
+
+*Note.* *Source:* this study.
+
+## What the data checks found {#sec-dataquality}
+
+**The checks found consistent counts and identified four data limits.** Annual record counts by setting match the earlier extraction in all `r N$recon_cells$text` cells. The person weights agree within the year for every person-year (@sec-rq8). Every hospital record carries a positive verified amount. First, the weights vary widely, and the effective sample size fell from `r N$ess_2015$text` of the observed people in 2015 to `r N$ess_2024$text` in 2024. Second, age, sex, membership segment and province are missing for `r N$gap_2022$text` of the records in 2022. Third, the member file is available only for 2021 to 2024. The 2024 weighted total of `r N$member_2024$text` members is higher than the population of Indonesia of `r N$wb_pop_2024$text` [@worldbank2026]. Fourth, the first diagnosis field contains no enteric codes in 2015 and 2016. The union of the fields is therefore needed for both years (@sec-rq1).
+
+```{r}
+#| label: tbl-validation
+#| tbl-cap: "Checks made on the data and what each can show"
+# Checks on the extraction and the limits that remain.
+tab(data.frame(
+  Check = c("Extraction from the BPJS Kesehatan Sample Data", "Annual record counts against the earlier extraction", "Split of the payment change into volume and mean payment",
+            "Published national total for the weighted counts", "Laboratory validation of the diagnosis codes", "Variance from the sample design"),
+  Status = c("Done, read-only", "Done: no difference in any cell", "Done: exact identity",
+             "Not established", "Not possible with claims", "Not estimated"),
+  check.names = FALSE))
+```
+
+*Note.* The checks address counting and calculation errors and do not certify the clinical accuracy of the diagnosis codes. *Source:* this study.

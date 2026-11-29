@@ -1,0 +1,59 @@
+# Discussion {#sec-discussion}
+
+## Principal findings {#sec-principal}
+
+**JKN records a large and recovering population served for enteric infections, with typhoid and paratyphoid fever accounting for one in four people served.** In 2024, the regular sample projects `r N$f01_2024$text` people served for an enteric infection and `r N$a01_2024$text` people served for typhoid and paratyphoid fever. The number of people served for typhoid and paratyphoid fever returned to the 2019 level after falling in 2020 and 2021 (RQ1). Hospital contacts fell furthest during the pandemic and then exceeded the 2019 level, while unspecified gastroenteritis grew faster than typhoid and paratyphoid fever (RQ2). People served for typhoid and paratyphoid fever are mainly working-age adults and school-age children, live mostly in Java, and include `r N$t14_pbi$text` in a subsidised segment (RQ3). Half of the people served for typhoid and paratyphoid fever used hospital care, and claims rarely record a link to primary care (RQ4).
+
+**The admissions are short and rarely fatal, and the payment sits almost entirely on inpatient records.** Admissions average `r N$d01_a01$text` days. Of the admissions, `r N$c02_sev$text` are classed severe and `r N$e02_a01$text` end in a recorded death (RQ5 and RQ6). Case fatality in hospital rises with age and severity. Case fatality in hospital for unspecified gastroenteritis is nearly four times as high as for typhoid and paratyphoid fever. Hospital payment for typhoid and paratyphoid fever was `r N$h02_2024$text` in 2024. A higher mean payment per record accounts for the whole rise since 2019 (RQ7). The totals depend on a few large weights. Characteristics are missing for most 2022 records, and member counts are missing before 2021 (RQ8).
+
+## Comparison with other studies {#sec-compare}
+
+**The recorded rate of people served is several times higher than the typhoid incidence measured by culture in a Jakarta site.** In 2024, the regular sample records `r N$i05_2024$text` people served for typhoid and paratyphoid fever per 100,000 registered members. North Jakarta surveillance measured `r N$punjabi_typhoid_inc$text` typhoid cases per 100,000 people a year by blood culture [@punjabi2013]. The recorded rate is `r N$rate_ratio$text` times the site's culture-confirmed typhoid incidence. The two figures differ in place, period and definition. The gap agrees with a study in eight Indonesian hospitals that found culture or PCR confirmation in only `r N$nurm_conf$text` of patients with a clinical diagnosis of enteric fever [@nurmawati2024]. The gap also agrees with reliance on serological tests of limited accuracy for diagnosis [@yonatan2025]. Claims coded as typhoid and paratyphoid fever are therefore best read as clinically diagnosed enteric fever.
+
+**The case fatality in hospital is below the published figures, and the fall in care during the pandemic was deeper than for another disease group.** The pooled case fatality in hospital of `r N$e02_a01$text` is below the `r N$march_cfr$text` among non-surgical patients in Asia [@marchello2020] and the `r N$gbd_cfr$text` global estimate [@gbd2019]. The published figures count confirmed patients, whereas the claims count coded admissions. Weighted inpatient records for enteric infections fell by `r N$a02_inp_fall2020$text` from 2019 to 2020, while the number of patients in JKN claims for cardiovascular disease at referral facilities fell by `r N$nugraheni_fall$text` over the same year [@nugraheni2023]. The units differ between patients with cardiovascular claims and weighted inpatient records for enteric infections, so the sizes of the two falls cannot be compared directly.
+
+**The finding of school-age children and young adults agrees with surveillance.** North Jakarta surveillance found the largest typhoid burden among children aged 5 to 20 years [@punjabi2013], while the multi-country study found `r N$ochiai_share$text` of culture-confirmed cases among children aged 5 to 15 years [@ochiai2008]. In the regular sample, the share of people served aged 5 to 17 years is `r N$t12_517$text` for typhoid and paratyphoid fever, against `r N$t12_a09_517$text` for unspecified gastroenteritis.
+
+## Interpretation by hypothesis {#sec-hypotheses-read}
+
+**Each of the seven hypotheses is consistent with the data, and none was tested by estimation (@tbl-hypo-read).** The hypotheses were written after review of earlier results from the same data, so agreement provides weaker evidence than a pre-registered test would. Five interpretations have limits that matter when using the results. The fall and recovery in H1 reflect the course of care use and not the course of disease. The age pattern in H2 and the hospital pattern in H3 describe coded groups. Fatality in H4 is conditional on reaching hospital. The weights in H7 show that totals are less secure than shares.
+
+```{r}
+#| label: tbl-hypo-read
+#| tbl-cap: "Reading of each hypothesis against the results"
+# The reading of each hypothesis against the results, with the main numbers taken from the register.
+tab(data.frame(
+  Hypothesis = c("H1. Pandemic and recovery", "H2. School-age children", "H3. Hospital management", "H4. Severity and age", "H5. Inpatient payment",
+                 "H6. Coding follows the clinical picture", "H7. Weights and shares"),
+  Reading = c("Consistent: fall in every setting, then recovery; hospital care above 2019", "Consistent: more school-age children than among unspecified gastroenteritis",
+              "Consistent: more hospital use, a longer stay, a rarely recorded link", "Consistent: low fatality, rising with age and severity, higher for unspecified gastroenteritis",
+              "Consistent: almost all payment on inpatient records, large gap per record", "Consistent: paratyphoid codes rare, unspecified gastroenteritis largest",
+              "Consistent: totals fall under caps, shares stay close"),
+  `Main numbers` = c(
+    paste0("Index in 2021: ", N$a06_inp_2021$text, " inpatient, ", N$a06_pc_2021$text, " primary care; in 2024: ", N$a06_inp_2024$text, " and ", N$a06_pc_2024$text),
+    paste0(N$t12_517$text, " aged 5 to 17 years against ", N$t12_a09_517$text),
+    paste0(N$b03_hosp$text, " used hospital care against ", N$b02_hosp$text, "; stay ", N$d01_a01$text, " against ", N$d01_a09$text, " days; link ", N$b04_a01$text),
+    paste0(N$e02_a01$text, " in the typhoid group; ", N$e03_60$text, " at 60 years and over; ", N$e04_sev$text, " in category III; ", N$e02_a09$text, " for unspecified gastroenteritis"),
+    paste0(N$h03_inp$text, " of payment on inpatient records; ", N$h06_inp$text, " against ", N$h06_out$text, " per record"),
+    paste0(N$f04_para_pooled$text, " paratyphoid subcodes; ", N$t11_a09$text, " unspecified gastroenteritis"),
+    paste0("Count at 99th percentile cap ", N$q02_p99$text, "; share ", N$q03_unc$text, " against ", N$q03_p99$text)),
+  check.names = FALSE))
+```
+
+*Note.* Index of 2019 = 100. *Source:* this study.
+
+## Limitations {#sec-limits}
+
+**The groups are coded groups and not confirmed disease.** A claim code records the clinician's diagnosis at billing. The typhoid and paratyphoid group probably combines confirmed disease, clinically diagnosed fever and miscoding, and unspecified gastroenteritis is a residual group. The analysis uses no laboratory information, so no count in the paper gives the number of typhoid fever cases. The wider definition across five diagnosis fields raises the count of records and widens the link between the code and the reason for care, because a code in a secondary field may accompany care given mainly for another condition.
+
+**Selection, denominators and weights limit every comparison.** The data exclude anyone who never reaches a facility that files a claim. The member file covers only 2021 to 2024, and the weighted total is higher than the population, so no rate is calibrated. Unequal weights and a low effective sample size in recent years mean design-based variance would be large, so the paper reports none. Characteristics are missing for most 2022 records, so no analysis by age, sex, membership or province is possible for that year.
+
+**Outcomes and payments cover part of the story.** The sample records death only at discharge, so deaths after discharge and outside hospital are missing and the fatality is a lower bound. Hospital records are not adjudicated episodes, and same-day transfers or split bills may add records. The interval between admissions cannot measure readmissions because the sample has no follow-up window. The verified amount excludes primary-care capitation and household costs, so the amount covers only part of the cost to society. Nominal amounts also reflect a mix of volume, case mix and price.
+
+**The paper is built from summary cells and not from the raw claims.** Every table, figure and number in the text comes from summary cells prepared by cleaning and counting claims before analysis. Repeating the cleaning therefore requires authorised access to the claims. The effects of choices about how to count claims are described in @sec-methods and tested in part in RQ1 and RQ8.
+
+## Implications for JKN and for monitoring {#sec-implications}
+
+**JKN programme managers can use claims to monitor care use and should read the typhoid group as clinically diagnosed enteric fever.** The number of people served, the split by care level and payment per record are stable enough to track annually. Reports should describe the typhoid group as coded and unconfirmed because the recorded rate is several times the culture-confirmed incidence at a Jakarta site. BPJS Kesehatan and the Ministry of Health should look more closely at the growth of unspecified gastroenteritis in hospital after 2021 and the higher payment per record for typhoid and paratyphoid fever, because claims cannot establish whether illness, care seeking or coding changed.
+
+**A decision on typhoid vaccination needs data beyond claims.** The claims give a 2024 baseline of `r N$a01_2024$text` people and `r N$h02_2024$text` in hospital payment for the typhoid and paratyphoid group. The amount is not the saving from a vaccine, because the group includes paratyphoid fever and unconfirmed fever, and a vaccine acts on confirmed typhoid fever only. A randomised trial in children in Nepal found an efficacy of `r N$shakya_eff$text` against culture-confirmed typhoid fever [@shakya2021], and WHO has issued recommendations on typhoid conjugate vaccines [@who2019vaccine]. A model for Indonesia would need confirmed cases by age, coverage, effectiveness and delivery cost (@sec-data-required).

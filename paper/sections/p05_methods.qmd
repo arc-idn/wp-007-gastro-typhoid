@@ -1,0 +1,84 @@
+# Methods {#sec-methods}
+
+## Weights and denominators {#sec-weights}
+
+**Every estimate is a weighted projection or a raw count, and both are labelled.** Positive, finite PSTV15 values serve as record weights. The person-year weight is the largest positive weight recorded for the person in the same year. Using the smallest weight as a check gives the same result for every person-year across the ten years. The analysis distinguishes weighted totals, raw counts and within-group percentages. A ratio uses a numerator and denominator with the same unit, for example, weighted payment divided by the weighted number of records with a positive payment (@tbl-numerators). Design-based variance cannot be recovered from summary cells. The paper therefore reports no confidence intervals and describes differences without statistical tests.
+
+```{r}
+#| label: tbl-numerators
+#| tbl-cap: "Numerators and denominators of the main quantities"
+# Numerators and denominators of the main quantities of the paper.
+tab(data.frame(
+  Quantity = c("Record total", "Person-year total", "Mean payment", "Case fatality in hospital", "Contacts per person"),
+  Numerator = c("Sum of record weights", "Sum of the largest annual person weights", "Sum of positive payment times record weight", "Records with the death outcome", "Weighted record count"),
+  Denominator = c("None", "None", "Weights of records with a positive payment", "Inpatient records of the group", "Weighted annual people served"),
+  check.names = FALSE))
+```
+
+*Note.* *Source:* this study.
+
+**Rates per member are possible only for 2021 to 2024.** The member file is missing for 2015 to 2020, so the paper divides the weighted number of people served by the weighted number of members for 2021 to 2024 only. The weighted member total is not assumed to equal the published membership. The paper excludes ratios of people over the whole decade to members in one year.
+
+## Outcomes, severity and payment {#sec-outcomes}
+
+**Death, severity, stay and payment follow fixed rules (@tbl-outcomes).** The paper defines death in hospital as the discharge outcome *died* on an inpatient record. Case fatality in hospital is the proportion of the group's inpatient records with the death outcome, unweighted unless stated. The reimbursement field classifies severity as mild (I) for 2, moderate (II) for 3 and severe (III) for 4. Length of stay is the discharge date minus the admission date, valid from 0 to 365 days. The interval between admissions runs from the same person's preceding dated discharge among enteric inpatient records to the current admission.
+
+**Hospital payment is the verified amount (FKL48).** Annual payment sums positive FKL48 amounts in nominal rupiah after weighting each amount by the hospital record weight. Payment excludes primary-care capitation and all costs outside the insurer. An exact identity splits the change between two years into contributions from the weighted number of records and from mean payment.
+
+```{r}
+#| label: tbl-outcomes
+#| tbl-cap: "Definitions of the outcome, severity, stay and payment"
+# Definitions of the outcome, severity, stay and payment measures.
+tab(data.frame(
+  Measure = c("Death in hospital", "Severity I (mild)", "Severity II (moderate)", "Severity III (severe)", "Length of stay", "Hospital payment"),
+  Rule = c("Inpatient record with the death outcome (FKL14 equal to 3)", "Inpatient record with FKL23 equal to 2", "Inpatient record with FKL23 equal to 3", "Inpatient record with FKL23 equal to 4",
+           "Discharge minus admission, valid from 0 to 365 days", "Positive FKL48 times record weight, within the year"),
+  check.names = FALSE))
+```
+
+*Note.* FKL14, discharge outcome; FKL23, severity; FKL48, verified amount. *Source:* this study.
+
+## Sensitivity analyses {#sec-sensitivity}
+
+**Three pairs of comparisons test how far the findings depend on the choices of the analysis (@tbl-sens).** The definition analysis compares any typhoid and paratyphoid code with an exclusive definition and compares the code family with the typhoid-specific code and the paratyphoid subcodes. The weight analysis compares uncapped weights with weights capped at the 95th and 99th percentiles of the 2024 weight distribution and the largest with the smallest person-year weight. Kish effective sample size serves as a measure of unequal weights. The caps are not recalibrated, so capped totals are sensitivity outputs, not replacements.
+
+```{r}
+#| label: tbl-sens
+#| tbl-cap: "Comparisons used as sensitivity analyses"
+# Prespecified comparisons of the paper and the question each answers.
+tab(data.frame(
+  Area = c("Diagnosis", "Diagnosis", "Weights", "Weights", "Extraction", "Payment"),
+  Comparison = c("Any versus exclusive typhoid and paratyphoid code", "Typhoid and paratyphoid family versus typhoid-specific code and paratyphoid subcodes",
+                 "Largest versus smallest weight of a person-year", "Uncapped weights versus caps at the 95th and 99th percentile",
+                 "New versus earlier annual record counts", "Components of volume and mean payment"),
+  `What the comparison shows` = c("Dependence on overlap with other enteric codes", "Specificity of the codes", "Consistency of the weights of one person", "Influence of the largest weights",
+                                  "Internal agreement of the counts", "An exact arithmetic split"),
+  check.names = FALSE))
+```
+
+*Note.* *Source:* this study.
+
+## Inference and assumptions {#sec-assumptions}
+
+**The analysis is descriptive, and @tbl-assumptions lists the assumptions.** The analysis uses no regression or test for volume alone because annual comparisons, conditional proportions and the arithmetic split answer the descriptive questions directly. The associations stated in the text are associations. Chapter 7 lists the questions that would need a causal design.
+
+```{r}
+#| label: tbl-assumptions
+#| tbl-cap: "Assumptions of the analysis and what follows if one fails"
+# Assumptions made in the analysis and the consequence of a failure.
+tab(data.frame(
+  Assumption = c("A1. A diagnosis code on a claim marks a person with the enteric infection that the code names",
+                 "A2. The sample weight projects each record to the members of JKN",
+                 "A3. Deaths recorded at discharge are deaths in hospital",
+                 "A4. The verified amount is the amount paid for the hospital record",
+                 "A5. The earliest dated record of 2024 gives the sex, membership segment and province of a person"),
+  `If the assumption fails` = c("Counts include illness of other causes and miss confirmed disease coded elsewhere; the typhoid group is a coded group, not a confirmed one",
+                                "Weighted totals are biased; shares are less affected, as the weight caps show",
+                                "Deaths after discharge and deaths outside hospital are missing; the fatality is a lower bound",
+                                "Payment is misstated; a missing or zero amount is dropped, and every record of the ten years carries a positive amount",
+                                "A person who changed segment or province is placed in the first one"),
+  `Where tested` = c("@sec-rq1, @sec-rq6", "@sec-rq8", "@sec-rq6", "@sec-rq7, @sec-rq8", "@sec-rq3"),
+  check.names = FALSE))
+```
+
+*Note.* *Source:* this study.

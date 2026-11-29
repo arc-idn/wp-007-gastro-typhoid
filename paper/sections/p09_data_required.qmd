@@ -1,0 +1,64 @@
+# Data still required {#sec-data-required}
+
+**Claims describe recorded care, and five kinds of data would answer questions about diagnosis, prevention and equity.** Linked laboratory results for a sample of coded records would show how many claims of typhoid and paratyphoid fever have laboratory confirmation (@tbl-evid-diag). Confirmed cases by age and organism, coverage and delivery cost would allow vaccination modelling (@tbl-evid-prev). Monthly claims would show the pandemic and seasonal pattern. Episode dates would link primary care and hospital care. Member counts by year, segment, province and age would give rates of service use and show whether subsidised members are served less often.
+
+**The paper does not use the available 2024 member counts by segment and province.** The annual member total is used only for the rate in RQ8. Rates of people served per member by membership segment and province, together with a concentration index on segment, would answer the question of equity directly. The analysis is new, and the paper does not include the analysis.
+
+```{r}
+#| label: tbl-evid-diag
+#| tbl-cap: "Evidence needed for the questions of diagnosis and burden"
+# Questions of diagnosis and burden that claims cannot answer and the evidence each would need.
+tab(data.frame(
+  Question = c("Is a claim of typhoid and paratyphoid fever laboratory confirmed?", "Are claims of unspecified gastroenteritis miscoded?", "What is the incidence in the community?"),
+  `Evidence needed` = c("Linked diagnostic results and chart validation", "Clinical and laboratory review across the diagnosis groups", "Population surveillance with correction for ascertainment"),
+  check.names = FALSE))
+```
+
+*Note.* *Source:* this study.
+
+```{r}
+#| label: tbl-evid-prev
+#| tbl-cap: "Inputs for an evaluation of prevention"
+# Inputs that an evaluation of vaccination and of water and sanitation would need.
+tab(data.frame(
+  Component = c("Target disease", "Eligible population", "Intervention effect", "Programme resources", "Hospital consequence"),
+  `Required input` = c("Confirmed typhoid fever, separate from paratyphoid fever", "Age and geography with coverage denominators", "Effectiveness and uncertainty from suitable evidence",
+                       "Delivery, procurement and implementation cost", "Attributable use of hospitals and the part of the payment that is avoidable"),
+  check.names = FALSE))
+```
+
+*Note.* Applying an assumed reduction to all enteric payment cannot establish the effect on hospital use. *Source:* this study.
+
+**A ratio of symptom-survey and claims figures cannot estimate the share of illness reached by JKN.** A survey of diarrhoea measures symptoms over a short recall period in a sample of households. Claims count coded diagnoses over a year (@tbl-evid-survey). Dividing the figures would mix period prevalence with annual service records. Any comparison requires a stated recall period, age range, enrolment population and definition.
+
+```{r}
+#| label: tbl-evid-survey
+#| tbl-cap: "Why symptom-survey and claims figures cannot be divided"
+# Dimensions on which a symptom survey and a claims extract differ.
+tab(data.frame(
+  Dimension = c("Population", "Period", "Definition", "Unit"),
+  Claims = c("Observed JKN service population", "Annual service records", "Enteric diagnosis codes", "People or records, stated in each result"),
+  Survey = c("Survey target population", "Recall period of the instrument", "Reported symptoms or diagnosis", "Respondent prevalence"),
+  check.names = FALSE))
+```
+
+*Note.* *Source:* this study.
+
+**Evidence on prevention, diagnosis and payment answers three separate questions, with a distinct endpoint needed for each.** In @tbl-evid-path, evidence from earlier studies and the claims is paired with the proposed action and the endpoint an evaluation must measure.
+
+```{r}
+#| label: tbl-evid-path
+#| tbl-cap: "Evidence, proposed action and evaluation endpoint for enteric disease and JKN care"
+# Evidence from studies and claims, the proposed action and the endpoint that an evaluation must measure.
+tab(data.frame(
+  Evidence = c(paste0("Prevention: in children in Nepal, a trial found an efficacy of ", N$shakya_eff$text, " against culture-confirmed typhoid fever [@shakya2021]"),
+               "Diagnosis: sampling and prior antibiotics change the sensitivity of culture, and claims lack linked confirmation [@antillon2018]",
+               paste0("Payment: inpatient records carry ", N$h03_inp$text, " of hospital payment, and the mean payment per record rose since 2019")),
+  `Proposed action` = c("Public health authorities evaluate typhoid vaccination and local hygiene and food safety, with separate evidence for typhoid and paratyphoid fever [@vollaard2004]",
+                        "Hospitals and laboratories validate codes against diagnostic records and review severe or fatal admissions",
+                        "The purchaser and providers separate tariff, severity, setting and resource use before estimating budget consequences"),
+  `Endpoint of an evaluation` = c("Confirmed typhoid fever, with programme reach and cost", "Confirmed case mix and adjusted outcomes", "Programme costs and resource changes against an explicit counterfactual"),
+  check.names = FALSE))
+```
+
+*Note.* The actions are proposals and not estimated effects. *Source:* this study.

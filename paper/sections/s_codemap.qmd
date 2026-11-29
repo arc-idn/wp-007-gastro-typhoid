@@ -1,0 +1,34 @@
+```{r}
+#| label: tbl-code-map
+#| tbl-cap: "Code map of the analysis folder"
+# Every script of the paper, what it does, what it reads and what it writes; the chain from the database to the page is in the first rows.
+tab(data.frame(
+  File = c("report_gastro_typhoid_EN.qmd, sections/p01 to p11", "R/00_extract.R", "R/01_setup.R", "R/02_load.R", "R/03_results.R", "R/04_house.R", "R/05_text_helpers.R", "R/06_numbers.R",
+           "R/07_figures.R", "R/08_workbook.R", "py/figures.py, py/reader_language.py", "R/arc_style.R, R/arc_report_quarto.css, R/_arc/arc-report.scss, R/mobile_toc.html, R/apa.csl", "_quarto.yml, R/inline_css.R",
+           "references.bib", "data/*.csv, data/provenance.json, data/display-context.json, data/reference/", "data/sql/", "data/exhibit_map.csv"),
+  `What it does` = c(
+    "The paper: runs the steps below in order, draws its exhibits and writes its text",
+    "Database step: reads the claims of the regular sample in memory, derives the variables and writes the aggregate cells; run once by an authorised person, never by the render",
+    "Checks the packages and the Python interpreter, sets options and the ARC style",
+    "Reads the aggregate cells, the display text and the province names",
+    "Builds the table of each of the 54 results from the cells and writes it, with its drawing instructions, to outputs/",
+    "Centre palette, disease names for the diagnosis codes, and the helpers of figures and tables",
+    "Number register and run information",
+    "Registers every number of the text, with the figures from other studies and their sources",
+    "Titles and captions of the figures; the conceptual diagram",
+    "Companion workbook of all result tables",
+    "Draws the 54 result figures from the result tables (black axes, centre colours) and names the diseases in them",
+    "Page style, contents panel, phone layout and reference style",
+    "Quarto project: options of the page, and the step that inlines the theme stylesheets after rendering",
+    "The sources cited in the text",
+    "The aggregate cells released by the extraction, their provenance, the display text and the province codebook",
+    "The text of the queries that the extraction runs",
+    "Where each exhibit of the earlier edition is now"),
+  Reads = c("The files below", "Claims of the regular sample (authorised access, read only)", "Nothing", "data/", "The cells of R/02_load.R", "R/arc_style.R", "Nothing", "The cells and the results",
+            "The results", "The results", "outputs/*.csv, outputs/*.figure.json", "Nothing", "Nothing", "Nothing", "Nothing", "Nothing", "Nothing"),
+  Writes = c("report_gastro_typhoid_EN.html", "data/*.csv, data/sql/", "outputs/ (empty folders)", "Nothing", "outputs/*.csv, outputs/*.figure.json", "Nothing", "outputs/\\_numbers.csv", "outputs/\\_numbers.csv (at the end of the render)",
+             "outputs/framework\\_fig1.csv", "outputs/INF-F-01\\_Data\\_Tables.xlsx", "outputs/figures/*.svg", "Nothing", "The inlined html", "Nothing", "Nothing", "Nothing", "Nothing"),
+  check.names = FALSE))
+```
+
+*Note.* All paths are relative to the analysis folder. The render needs no database and no password. Re-extracting the cells from the database needs authorised access and replaces the cells; a changed cell changes every table that reads it. *Source:* this study.

@@ -1,0 +1,340 @@
+# Results {#sec-results}
+
+## The served population at a glance {#sec-overview}
+
+**JKN served millions of people for enteric infections each year, and typhoid and paratyphoid fever accounted for about a quarter of the people served.** In 2024, the regular sample estimates `r N$f01_2024$text` people served for an enteric infection, including `r N$a01_2024$text` people served for typhoid and paratyphoid fever (@tbl-headline). Of the people served, `r N$b02_primary$text` used primary care only and `r N$b02_hosp$text` used hospital care. Hospital payment for enteric infections reached `r N$h01_2024$text` in 2024, with `r N$h03_inp$text` on inpatient records.
+
+```{r}
+#| label: tbl-headline
+#| tbl-cap: "Headline figures of the paper"
+# Headline figures of the paper, each taken from the register of numbers.
+tab(data.frame(
+  Indicator = c("People served for an enteric infection in 2024 (weighted)", "People served for typhoid and paratyphoid fever in 2024 (weighted)",
+                "Share of typhoid and paratyphoid fever among the people served in 2024", "People served for typhoid and paratyphoid fever, change from 2019 to 2024",
+                "People served who used hospital care in 2024", "Mean stay in admissions for typhoid and paratyphoid fever, 2015-2024",
+                "Case fatality in hospital, typhoid and paratyphoid fever, 2015-2024", "Case fatality in hospital, unspecified gastroenteritis, 2015-2024",
+                "Hospital payment for enteric infections in 2024", "Hospital payment for typhoid and paratyphoid fever in 2024",
+                "Share of hospital payment on inpatient records in 2024", "Effective sample size as a share of observed people, 2024"),
+  Value = c(N$f01_2024$text, N$a01_2024$text, N$t11_a01$text, N$a01_vs2019$text, N$b02_hosp$text, paste(N$d01_a01$text, "days"),
+            N$e02_a01$text, N$e02_a09$text, N$h01_2024$text, N$h02_2024$text, N$h03_inp$text, N$ess_2024$text),
+  check.names = FALSE))
+```
+
+*Note.* Hospital payment is the verified amount (FKL48) in nominal rupiah. Counts of people served are weighted projections. Case fatality and stay use unweighted regular sample records. *Source:* BPJS Kesehatan Sample Data, regular sample, 2015-2024; this study.
+
+## RQ1: How many people were served, and how much does the count depend on the definition? {#sec-rq1}
+
+### People served per year {#sec-rq1-year}
+
+**The number of people served for an enteric infection fell by `r N$f01_fall$text` from 2019 to 2021 and then reached a new high of `r N$f01_2024$text` in 2024.** The weighted count went from `r N$f01_2015$text` in 2015 to `r N$f01_2019$text` in 2019, fell to `r N$f01_2021$text` in 2021 and rose to `r N$f01_2022$text` in 2022, `r N$f01_2023$text` in 2023 and `r N$f01_2024$text` in 2024 (@fig-F01). The sample contains `r N$f01_n_2024$text` people in 2024 and `r N$f01_n_2019$text` in 2019. Each person counts once per year, so adding annual counts cannot give the number of distinct people over the decade.
+
+```{r}
+#| results: asis
+# Figure of the number of people served per year, and the diagnosis-field and definition figures of RQ1.
+fig_ex("F01")
+```
+
+**People served for typhoid and paratyphoid fever returned in 2024 to the level of 2019.** The weighted count was `r N$a01_2015$text` in 2015, `r N$a01_2019$text` in 2019, `r N$a01_2021$text` in 2021 and `r N$a01_2024$text` in 2024, `r N$a01_vs2019$text` than in 2019 (@fig-A01). In 2024, typhoid and paratyphoid fever accounted for `r N$t11_a01$text` of all people served for an enteric infection, compared with `r N$t11_a09$text` for unspecified gastroenteritis and `r N$t11_a02$text` for the other specified enteric infections (@fig-T11). The corresponding shares in the sample were `r N$t11_a01_raw$text`, `r N$t11_a09_raw$text` and `r N$t11_a02_raw$text`. Unspecified gastroenteritis is therefore the main enteric diagnosis in claims, as hypothesis H6 expects.
+
+```{r}
+#| results: asis
+# Figures: people served for typhoid and paratyphoid fever per year and the diagnosis groups of 2024.
+fig_ex("A01")
+fig_ex("T11")
+```
+
+### Diagnosis fields and definition {#sec-rq1-definition}
+
+**The first diagnosis field alone holds fewer than half of the enteric hospital records, and none in 2015 and 2016.** Searching all five fields identifies `r N$f02_2024$text` hospital records in 2024, while the first field alone identifies `r N$f02_first_2024$text` (`r N$f02_first_share$text`). The first field identifies between `r N$f02_first_min$text` and `r N$f02_first_max$text` of the records from 2017 to 2024 and none in 2015 and 2016 (@fig-F02). Using only the first field would therefore exclude two years of data and more than half the records in every other year.
+
+```{r}
+#| results: asis
+# Figure: hospital records with an enteric code, all fields against the first field.
+fig_ex("F02")
+```
+
+**Excluding people with another enteric code keeps most of the typhoid and paratyphoid group.** Of the `r N$f03_any$text` people with any typhoid or paratyphoid code in 2024, `r N$f03_excl$text` (`r N$f03_excl_share$text`) had no other enteric code and `r N$f03_both$text` (`r N$f03_both_share$text`) also had a code for unspecified gastroenteritis in the same year (@fig-F03). The figures count people in the sample. The exclusive definition narrows the group but adds no certainty, since no definition separates confirmed from unconfirmed typhoid fever.
+
+**Almost every hospital record for typhoid and paratyphoid fever carries the typhoid-specific code, and paratyphoid codes are rare.** In 2024, `r N$f04_a010$text` of `r N$f04_any$text` hospital records (`r N$f04_a010_share$text`) carried the typhoid-specific code (A01.0), `r N$f04_para$text` (`r N$f04_para_share$text`) carried a paratyphoid subcode and `r N$f04_main$text` (`r N$f04_main_share$text`) carried a code for the group in one of the main diagnosis fields (@fig-F04). Over ten years, paratyphoid subcodes appeared on `r N$f04_para_pooled$text` of the records. North Jakarta surveillance found paratyphoid fever in one quarter of culture-confirmed enteric fever [@punjabi2013], so the coding does not separate the organisms, as hypothesis H6 expects.
+
+```{r}
+#| results: asis
+# Figures: definition sensitivity of 2024 and hospital records by subcode.
+fig_ex("F03")
+fig_ex("F04")
+```
+
+## RQ2: How did the use of services change across the pandemic years? {#sec-rq2}
+
+### Contacts by care setting {#sec-rq2-contacts}
+
+**Contacts for enteric infections fell in every setting in 2020 and 2021, and in hospital the contacts were higher in 2024 than in 2019.** Weighted inpatient records fell from `r N$a02_inp_2019$text` in 2019 to `r N$a02_inp_2021$text` in 2021 and reached `r N$a02_inp_2024$text` in 2024. Weighted hospital outpatient records fell from `r N$a02_out_2019$text` to `r N$a02_out_2021$text` before reaching `r N$a02_out_2024$text`, and primary-care records fell from `r N$a02_pc_2019$text` to `r N$a02_pc_2021$text` before reaching `r N$a02_pc_2024$text` (@fig-A02). With 2019 as the base, the index for inpatient records was `r N$a06_inp_2021$text` in 2021 and `r N$a06_inp_2024$text` in 2024, for hospital outpatient records `r N$a06_out_2021$text` and `r N$a06_out_2024$text`, and for primary-care records `r N$a06_pc_2021$text` and `r N$a06_pc_2024$text` (@fig-A06). The fall and recovery were both greatest in hospital care. Both the fall and the recovery agree with hypothesis H1, and hospital contacts recovered beyond the 2019 level.
+
+```{r}
+#| results: asis
+# Figures: contacts by setting and the index against 2019.
+fig_ex("A02")
+fig_ex("A06")
+```
+
+**Only inpatient records for typhoid and paratyphoid fever exceeded the level of 2019 in 2024.** The weighted inpatient count for the group reached `r N$a03_inp_2024$text` in 2024 against `r N$a03_inp_2019$text` in 2019 (`r N$a03_inp_vs$text`). Hospital outpatient records numbered `r N$a03_out_2024$text` against `r N$a03_out_2019$text` (`r N$a03_out_vs$text`), and primary-care records `r N$a03_pc_2024$text` against `r N$a03_pc_2019$text` (`r N$a03_pc_vs$text`) (@fig-A03). In 2021, the group had `r N$a03_inp_2021$text` inpatient records, `r N$a03_out_2021$text` hospital outpatient records and `r N$a03_pc_2021$text` primary-care records.
+
+```{r}
+#| results: asis
+# Figure: contacts for typhoid and paratyphoid fever by setting.
+fig_ex("A03")
+```
+
+### Diagnostic mix in hospital {#sec-rq2-mix}
+
+**The share of typhoid and paratyphoid fever among enteric hospital records fell from `r N$a05_a01_2019$text` in 2019 to `r N$a05_a01_2024$text` in 2024 because unspecified gastroenteritis grew.** The share of unspecified gastroenteritis rose from `r N$a05_a09_2019$text` to `r N$a05_a09_2024$text` (@fig-A05). Weighted hospital records for unspecified gastroenteritis rose from `r N$a05_a09_w2019$text` to `r N$a05_a09_w2024$text` (`r N$a05_a09_vs$text`), while weighted hospital records for typhoid and paratyphoid fever were `r N$a05_a01_w2019$text` and `r N$a05_a01_w2024$text` (`r N$a05_a01_vs$text`). Growth in unspecified gastroenteritis may reflect illness, care seeking or coding. Claims cannot distinguish the three.
+
+```{r}
+#| results: asis
+# Figure: diagnostic mix of hospital records by year.
+fig_ex("A05")
+```
+
+## RQ3: Who are the people served? {#sec-rq3}
+
+### Age and sex {#sec-rq3-age}
+
+**School-age children and adults of working age make up most people served for typhoid and paratyphoid fever, and school-age children are a larger share than in the other groups.** Of the people served for typhoid and paratyphoid fever in 2024, `r N$t12_1859$text` were aged 18 to 59 years and `r N$t12_517$text` aged 5 to 17 years, while `r N$t12_60$text` were aged 60 years and over, `r N$t12_14$text` aged 1 to 4 years and `r N$t12_u1$text` under 1 year (@fig-T12). Among people served for unspecified gastroenteritis, `r N$t12_a09_517$text` were aged 5 to 17 years and `r N$t12_a09_60$text` aged 60 years and over. The larger share of school-age children agrees with hypothesis H2 and the Jakarta surveillance [@punjabi2013; @ochiai2008].
+
+**Women are a little more than half of the people served in every diagnosis group.** Women account for `r N$t13_f_a01$text` of people served for typhoid and paratyphoid fever, `r N$t13_f_a09$text` of people served for unspecified gastroenteritis and `r N$t13_f_a02$text` of people served for another specified enteric infection (@fig-T13). The sample cannot separate the share of women among members from the share of women among people who are ill, and the difference between groups is small.
+
+```{r}
+#| results: asis
+# Figures: age and sex composition within each diagnosis group.
+fig_ex("T12")
+fig_ex("T13")
+```
+
+### Membership segment {#sec-rq3-segment}
+
+**Salaried workers are the largest membership segment among the people served for typhoid and paratyphoid fever, and members with subsidised contributions together are nearly as many.** Salaried workers accounted for `r N$t14_sal$text` of people served for typhoid and paratyphoid fever in 2024. Members with contributions paid by the central government accounted for `r N$t14_pbin$text` and members with contributions paid by regional governments for `r N$t14_pbir$text`, together `r N$t14_pbi$text`. Self-paying members accounted for `r N$t14_self$text` and non-workers for `r N$t14_non$text` (@fig-T14). Among people served for unspecified gastroenteritis, subsidised members accounted for `r N$t14_a09_pbi$text` and salaried workers for `r N$t14_a09_sal$text`. The shares describe who is served, not who is likely to be served, because the calculation uses no member counts by segment (@sec-data-required).
+
+```{r}
+#| results: asis
+# Figure: membership segment within each diagnosis group.
+fig_ex("T14")
+```
+
+### Provinces of residence {#sec-rq3-province}
+
+**Three provinces of Java hold more than half of the people served for typhoid and paratyphoid fever.** West Java accounted for `r N$i01_wj$text`, Central Java for `r N$i01_cj$text` and East Java for `r N$i01_ej$text`, together `r N$i01_java3$text` of the weighted people served in 2024 (@fig-I01). The shares were `r N$i01_ns$text` for North Sumatra, `r N$i01_jkt$text` for Jakarta and `r N$i01_aceh$text` for Aceh. Provincial counts reflect population and sample size, without measuring disease risk. Papua uses the boundaries coded before the new provinces.
+
+**The share of people with an inpatient record varies widely between provinces.** The share is `r N$i04_ns$text` in North Sumatra and `r N$i04_aceh$text` in Aceh, against `r N$i04_ej$text` in East Java and `r N$i04_ntb$text` in West Nusa Tenggara (@fig-I04). Provinces with few people in the sample have an effective sample size as low as `r N$i04_ess_min$text`, so shares for small provinces rest on very few records.
+
+```{r}
+#| results: asis
+# Figures: provinces of residence and inpatient contact by province.
+fig_ex("I01")
+fig_ex("I04")
+```
+
+## RQ4: Which care levels do people use? {#sec-rq4}
+
+### Primary care and the link between levels {#sec-rq4-levels}
+
+**Unspecified gastroenteritis is three in four primary-care records, and typhoid and paratyphoid fever is one in five.** The weighted shares of primary-care records in 2024 were `r N$b01_a09_2024$text` for unspecified gastroenteritis, `r N$b01_a01_2024$text` for typhoid and paratyphoid fever and `r N$b01_a02_2024$text` for other specified enteric infections (@fig-B01). The share of typhoid and paratyphoid fever fell from `r N$b01_a01_2015$text` in 2015 to `r N$b01_a01_2023$text` in 2023. The group accounted for a larger share of hospital records, `r N$a05_a01_2024$text` in 2024 (@fig-A05).
+
+**Most people served for an enteric infection used primary care only, and people served for typhoid and paratyphoid fever used hospital care much more often.** In 2024, `r N$b02_primary$text` of people served for any enteric infection used primary care only, `r N$b02_hosp_only$text` used hospital care only and `r N$b02_both$text` used both levels (@fig-B02). For typhoid and paratyphoid fever the shares were `r N$b03_primary$text`, `r N$b03_hosp_only$text` and `r N$b03_both$text`, so `r N$b03_hosp$text` of the group used hospital care against `r N$b02_hosp$text` of all people served (@fig-B03). The result agrees with hypothesis H3. The sample records contacts at both levels in the same year without showing the order of contacts.
+
+**A link to primary care is recorded for only `r N$b04_a01$text` of the hospital records for typhoid and paratyphoid fever.** Over ten years, `r N$b04_a01_n$text` of `r N$b04_a01_tot$text` hospital records for the group show a link. The share is `r N$b04_a09$text` for unspecified gastroenteritis and `r N$b04_a02$text` for the other specified enteric infections (@fig-B04). A missing entry cannot establish whether a patient bypassed primary care because the field is rarely filled.
+
+```{r}
+#| results: asis
+# Figures: primary-care mix, care levels of 2024 and recorded linkage.
+fig_ex("B01")
+fig_ex("B02")
+fig_ex("B03")
+fig_ex("B04")
+```
+
+### Contacts per person and repeat contacts {#sec-rq4-repeat}
+
+**Each person served had between 1.2 and 1.3 recorded contacts a year, and the figure hardly moved over the decade.** The weighted number of contacts per person served was `r N$a04_2015$text` in 2015, `r N$a04_2017$text` in 2017 and `r N$a04_2024$text` in 2024 (@fig-A04). The ratio divides weighted records by weighted people, so the ratio is not the mean of the visits of a person.
+
+**Most people served for typhoid and paratyphoid fever in 2024 had one contact, and a few had five or more.** Of people served for typhoid and paratyphoid fever in 2024, `r N$d05_one$text` had one contact, accounting for `r N$d05_one_c$text` of all contacts for the group. People with five or more contacts made up `r N$d05_five$text` of the people and accounted for `r N$d05_five_c$text` of contacts (@fig-D05). Repeat contacts may reflect follow-up, another episode or several codes in one illness, and the sample cannot separate the three.
+
+**In 2024, `r N$i02_all$text` of the people served for typhoid and paratyphoid fever had an inpatient record.** The share was highest for children aged 1 to 4 years (`r N$i02_14$text`) and lowest for adults aged 60 years and over (`r N$i02_60$text`) (@fig-I02). By membership segment, the share was `r N$i03_non$text` for non-workers and `r N$i03_self$text` for self-paying members, against `r N$i03_pbir$text` for members subsidised by regional governments, `r N$i03_sal$text` for salaried workers and `r N$i03_pbin$text` for members subsidised by the central government (@fig-I03). A lower share among subsidised members may reflect less access or less need, and claims cannot separate the two.
+
+```{r}
+#| results: asis
+# Figures: contacts per person, repeat contacts and inpatient contact by age and membership.
+fig_ex("A04")
+fig_ex("D05")
+fig_ex("I02")
+fig_ex("I03")
+```
+
+## RQ5: What do hospital admissions look like? {#sec-rq5}
+
+### Admissions per year and severity {#sec-rq5-admissions}
+
+**Inpatient records for unspecified gastroenteritis grew much faster than inpatient records for typhoid and paratyphoid fever after the pandemic.** Weighted inpatient records numbered `r N$c01_a01_2024$text` in 2024 against `r N$c01_a01_2019$text` in 2019 (`r N$c01_a01_vs$text`) for typhoid and paratyphoid fever and `r N$c01_a09_2024$text` against `r N$c01_a09_2019$text` (`r N$c01_a09_vs$text`) for unspecified gastroenteritis (@fig-C01). The sample contains `r N$c01_a01_n_2024$text` inpatient records for typhoid and paratyphoid fever in 2024.
+
+**One in seven admissions for typhoid and paratyphoid fever is classed severe.** Of the `r N$c02_n$text` admissions over ten years, `r N$c02_mild$text` were classed mild, `r N$c02_mod$text` moderate and `r N$c02_sev$text` severe (@fig-C02). Among all enteric admissions, the severe share fell from `r N$c03_sev_2015$text` in 2015 to `r N$c03_sev_2024$text` in 2024, while the mild share rose from `r N$c03_mild_2015$text` to `r N$c03_mild_2024$text` (@fig-C03). The two figures cover different groups, and the pooled severe share for typhoid and paratyphoid fever is higher than the severe share for all enteric admissions in any single year. The severity category is a reimbursement field, not a clinical score.
+
+```{r}
+#| results: asis
+# Figures: inpatient records by diagnosis group and severity category.
+fig_ex("C01")
+fig_ex("C02")
+fig_ex("C03")
+```
+
+### Hospital ownership {#sec-rq5-owner}
+
+**Private hospitals recorded three in five hospital records for typhoid and paratyphoid fever.** Private hospitals recorded `r N$c04_priv$text` of the group's hospital records and public hospitals `r N$c04_pub$text`, against `r N$c04_a09_priv$text` private for unspecified gastroenteritis (@fig-C04). The comparison combines inpatient and outpatient records and withholds a small group of hospitals with other ownership.
+
+```{r}
+#| results: asis
+# Figure: ownership of hospitals.
+fig_ex("C04")
+```
+
+### Length of stay and repeated admissions {#sec-rq5-stay}
+
+**An admission for typhoid and paratyphoid fever lasts 3.5 days on average, a little longer than an admission for unspecified gastroenteritis.** The mean stay was `r N$d01_a01$text` days for typhoid and paratyphoid fever, `r N$d01_a02$text` days for the other specified enteric infections and `r N$d01_a09$text` days for unspecified gastroenteritis (@fig-D01). The mean for typhoid and paratyphoid fever fell from `r N$d02_2015$text` days in 2015 to `r N$d02_2024$text` days in 2024 (@fig-D02). The longer stay for typhoid and paratyphoid fever agrees with hypothesis H3, although the difference is a fraction of a day.
+
+**Almost all admissions last between one and seven days.** Stays of 1 to 3 days accounted for `r N$d03_13$text` of admissions and stays of 4 to 7 days for `r N$d03_47$text`. Same-day stays accounted for `r N$d03_same$text`, stays of 8 to 14 days for `r N$d03_814$text` and stays of 15 days or more for `r N$d03_15$text` (@fig-D03).
+
+**Most admissions for typhoid and paratyphoid fever have no earlier dated enteric discharge in the sample.** Of `r N$d04_tot$text` admissions, `r N$d04_none$text` (`r N$d04_none_share$text`) had no earlier dated discharge, `r N$d04_over90$text` followed a discharge more than 90 days earlier, `r N$d04_3190$text` followed a discharge 31 to 90 days earlier and `r N$d04_030$text` (`r N$d04_030_share$text`) followed a discharge within 30 days (@fig-D04). The count within 30 days describes closely spaced records in the sample and does not measure a readmission rate.
+
+```{r}
+#| results: asis
+# Figures: mean stay, stay by year, stay bands and intervals between admissions.
+fig_ex("D01")
+fig_ex("D02")
+fig_ex("D03")
+fig_ex("D04")
+```
+
+## RQ6: Which outcomes and conditions are recorded? {#sec-rq6}
+
+### Case fatality in hospital {#sec-rq6-fatality}
+
+**The case fatality in hospital for typhoid and paratyphoid fever is `r N$e02_a01$text` over ten years, and unspecified gastroenteritis shows a fatality nearly four times as high.** The sample records `r N$e02_a01_deaths$text` deaths among `r N$e02_a01_n$text` admissions for typhoid and paratyphoid fever and `r N$e02_a09_deaths$text` deaths among `r N$e02_a09_n$text` admissions for unspecified gastroenteritis, a fatality of `r N$e02_a09$text`. The other specified enteric infections show `r N$e02_a02$text` (`r N$e02_a02_deaths$text` deaths among `r N$e02_a02_n$text` admissions) (@fig-E02). The weighted fatality for typhoid and paratyphoid fever is `r N$e02_a01_w$text`. The fatality for typhoid and paratyphoid fever is below the pooled fatality of `r N$march_cfr$text` among non-surgical patients in Asia and the global fatality of `r N$gbd_cfr$text` [@marchello2020; @gbd2019], as hypothesis H4 expects. The comparison with published figures is loose because the published figures count confirmed patients, whereas claims count coded admissions.
+
+**The yearly fatality for typhoid and paratyphoid fever lies between `r N$e01_min$text` and `r N$e01_max$text` without a clear trend.** Case fatality was `r N$e01_2015$text` in 2015, `r N$e01_2017$text` in 2017, `r N$e01_2021$text` in 2021 and `r N$e01_2024$text` in 2024 (@fig-E01). The yearly numbers of deaths are small, between `r N$e01_dmin$text` and `r N$e01_dmax$text`, so the yearly proportions move by chance.
+
+```{r}
+#| results: asis
+# Figures: case fatality by year and by diagnosis group.
+fig_ex("E01")
+fig_ex("E02")
+```
+
+### Fatality by age, severity and membership {#sec-rq6-strata}
+
+**Fatality rises with age and with the severity category.** Among admissions for typhoid and paratyphoid fever, fatality was `r N$e03_60$text` at ages 60 years and over (`r N$e03_60_deaths$text` deaths among `r N$e03_60_n$text` admissions), against `r N$e03_1859$text` at ages 18 to 59, `r N$e03_517$text` at ages 5 to 17 and `r N$e03_14$text` at ages 1 to 4, with no death in the sample among `r N$e03_u1_n$text` admissions under 1 year (@fig-E03). Fatality was `r N$e04_sev$text` in severity category III, `r N$e04_mod$text` in category II and `r N$e04_mild$text` in category I (@fig-E04). Severe admissions accounted for `r N$c02_sev$text` of admissions and `r N$e04_sev_deaths_share$text` of deaths. The same claim records severity and outcome, so the gradient shows how the fields vary together without establishing a cause.
+
+**The fatality varies with membership segment, and the pattern may reflect age and selection into hospital.** Fatality was `r N$e05_non$text` among non-workers, `r N$e05_pbin$text` among members subsidised by the central government, `r N$e05_self$text` among self-paying members, `r N$e05_pbir$text` among members subsidised by regional governments and `r N$e05_sal$text` among salaried workers (@fig-E05). The proportions cover only people who reached hospital, so the proportions do not measure inequality in the risk of dying from an enteric infection.
+
+```{r}
+#| results: asis
+# Figures: case fatality by age group, severity category and membership segment.
+fig_ex("E03")
+fig_ex("E04")
+fig_ex("E05")
+```
+
+### Conditions recorded on the same hospital records {#sec-rq6-codes}
+
+**Hypertension and diabetes are the conditions recorded most often with typhoid and paratyphoid fever, each on a few per cent of the hospital records.** Among `r N$g01_n$text` hospital records for the group, `r N$g01_htn$text` list hypertension and `r N$g01_dm$text` list diabetes. Electrolyte disorder appears on `r N$g01_elec$text` and dehydration on `r N$g01_dehyd$text`, with kidney disorder, obstruction, peritonitis or bleeding, sepsis-related codes and malnutrition each on less than `r N$g01_below$text` (@fig-G01). Dehydration appears on `r N$g02_dehyd_all$text` of all enteric hospital records, `r N$g02_dehyd_ratio$text` times the share for typhoid and paratyphoid fever, and every condition appears more often among all enteric records than among the group (@fig-G02). The groups are nested because all enteric infections include typhoid and paratyphoid fever. A recorded condition does not establish a confirmed complication, and the shares are lower bounds.
+
+```{r}
+#| results: asis
+# Figures: conditions recorded with typhoid and paratyphoid fever, and the comparison with all enteric records.
+fig_ex("G01")
+fig_ex("G02")
+```
+
+## RQ7: How large are the hospital payments? {#sec-rq7}
+
+### Payment by year {#sec-rq7-year}
+
+**Hospital payment for enteric infections reached `r N$h01_2024$text` in 2024, the highest amount of the ten years.** The weighted verified amount was `r N$h01_2015$text` in 2015, `r N$h01_2019$text` in 2019 and `r N$h01_2021$text` in 2021 (@fig-H01). Hospital payment in 2024 was `r N$h01_vs2019$text` than in 2019. Payment for typhoid and paratyphoid fever was `r N$h02_2024$text` in 2024, against `r N$h02_2019$text` in 2019 (`r N$h02_vs2019$text`) and `r N$h02_2021$text` in 2021 (@fig-H02). The amounts are nominal, so a rise combines more records, a different mix and higher prices.
+
+```{r}
+#| results: asis
+# Figures: hospital payment per year for all enteric infections and for typhoid and paratyphoid fever.
+fig_ex("H01")
+fig_ex("H02")
+```
+
+### Payment by setting and diagnosis group {#sec-rq7-split}
+
+**Inpatient records carry nearly all of the hospital payment.** Inpatient records carried `r N$h03_inp$text` of 2024 payment (`r N$h03_inp_tn$text`) and hospital outpatient records `r N$h03_out$text` (`r N$h03_out_tn$text`) (@fig-H03). The result agrees with hypothesis H5. Payment shares were `r N$h04_a01$text` for typhoid and paratyphoid fever, `r N$h04_a09$text` for unspecified gastroenteritis and `r N$h04_a02$text` for the other specified enteric infections (@fig-H04). The share of payment for typhoid and paratyphoid fever is higher than the share of the group among hospital records, `r N$a05_a01_2024$text`, because each record of the group costs more.
+
+```{r}
+#| results: asis
+# Figures: payment by setting and by diagnosis group in 2024.
+fig_ex("H03")
+fig_ex("H04")
+```
+
+### Payment per record and change since 2019 {#sec-rq7-record}
+
+**The mean payment per hospital record for typhoid and paratyphoid fever was `r N$h05_2024$text` in 2024, after a fall from `r N$h05_2015$text` in 2015 to `r N$h05_2019$text` in 2019.** The mean was `r N$h05_2021$text` in 2021 and `r N$h05_2023$text` in 2023 (@fig-H05). Mean payment was `r N$h06_inp$text` per inpatient record and `r N$h06_out$text` per hospital outpatient record, so mean inpatient payment per record was `r N$h06_ratio$text` times as high (@fig-H06). The large gap between settings agrees with hypothesis H5.
+
+**A higher mean payment explains the whole rise in payment for typhoid and paratyphoid fever since 2019.** Weighted payment rose by `r N$h07_net$text` from 2019 to 2024. The change in the weighted count of records with a payment contributed `r N$h07_vol$text`, and the change in mean payment contributed `r N$h07_pay$text` (@fig-H07). The two contributions sum exactly to the observed change. The split is an accounting identity and cannot explain why mean payment rose.
+
+```{r}
+#| results: asis
+# Figures: mean payment per record, by setting, and the change split into volume and mean payment.
+fig_ex("H05")
+fig_ex("H06")
+fig_ex("H07")
+```
+
+## RQ8: How far can the estimates be trusted? {#sec-rq8}
+
+### Weights {#sec-rq8-weights}
+
+**The sample weights vary widely, and the effective sample size fell from `r N$ess_2015$text` of the observed people in 2015 to `r N$ess_2024$text` in 2024.** Kish effective sample size is the number of equally weighted people needed to give a weighted mean the same variance. A low share means a few people with large weights carry the estimate. The median weight fell from `r N$w_med_2015$text` in 2015 to `r N$w_med_2024$text` in 2024, while the 99th percentile rose from `r N$w_p99_2015$text` to `r N$w_p99_2024$text` and the largest weight reached `r N$w_max_2019$text` in 2019 (@fig-Q01). The share was lowest in 2023, at `r N$ess_min$text`.
+
+**Capping the weights lowers the count of people served for typhoid and paratyphoid fever and leaves the diagnosis shares nearly unchanged.** A cap at the 99th percentile lowers the 2024 count to `r N$q02_p99$text` of the uncapped count, and a cap at the 95th percentile lowers the count to `r N$q02_p95$text` (@fig-Q02). The share of typhoid and paratyphoid fever among people served is `r N$q03_unc$text` without a cap, `r N$q03_p99$text` with a 99th percentile cap and `r N$q03_p95$text` with a 95th percentile cap (@fig-Q03). The totals depend on the largest weights, but the composition does not, as hypothesis H7 expects. The two weights compared for each person-year, the largest and smallest, agree in every year (@fig-Q04).
+
+```{r}
+#| results: asis
+# Figures: weight dispersion, weight caps and within-year weight agreement.
+fig_ex("Q01")
+fig_ex("Q02")
+fig_ex("Q03")
+fig_ex("Q04")
+```
+
+### Completeness {#sec-rq8-complete}
+
+**Age, sex, membership segment and province are missing for `r N$q05_2022$text` of the records in 2022 and for almost none in the other years.** In 2022, `r N$q05_2022_n$text` of `r N$q05_2022_tot$text` records lack all four characteristics (@fig-Q05). In other years, no characteristic is missing for more than `r N$q05_other_max$text` of records, and the sample weight is never missing. The tables of people describe 2024, so the 2022 gap does not affect the tables. The gap removes characteristics from 2022 records, so no table by age, sex, membership or province can be made for 2022. Every hospital record carries a positive verified amount in each of the ten years (@fig-Q06).
+
+```{r}
+#| results: asis
+# Figures: missing characteristics and hospital records without a positive payment.
+fig_ex("Q05")
+fig_ex("Q06")
+```
+
+### Member counts and the rate per member {#sec-rq8-members}
+
+**A member file exists for 2021 to 2024 only. Over the four years, the number of people served for typhoid and paratyphoid fever per 100,000 registered members doubled.** The rate was `r N$i05_2021$text` per 100,000 members in 2021, `r N$i05_2022$text` in 2022, `r N$i05_2023$text` in 2023 and `r N$i05_2024$text` in 2024, a rise of `r N$i05_rise$text` over the four years (@fig-I05). The weighted member total was `r N$member_2021$text` in 2021 and `r N$member_2024$text` in 2024 (@fig-Q07). The 2023 and 2024 totals exceed Indonesia's population, `r N$wb_pop_2023$text` and `r N$wb_pop_2024$text` [@worldbank2026], so member counts are probably too high and the rate is probably too low. Service use was lowest in 2021, and the low numerator in 2021 may explain part of the rise.
+
+```{r}
+#| results: asis
+# Figures: years with a member file and the rate per 100,000 registered members.
+fig_ex("Q07")
+fig_ex("I05")
+```
+
+### Reconciliation with the earlier extraction {#sec-rq8-reconcile}
+
+**The new extraction reproduces the earlier record counts in every year and setting.** The difference is zero in all `r N$recon_cells$text` cells across ten years and three settings (@fig-Q08). Matching counts establish the stability of the extraction without validating the definitions or the clinical meaning of the codes.
+
+```{r}
+#| results: asis
+# Figure: difference between the new and the earlier count of records.
+fig_ex("Q08")
+```

@@ -1,0 +1,66 @@
+# Appendix {.unnumbered}
+
+## A.1 Companion tables {.unnumbered #sec-app-tables}
+
+Each companion table gives the numbers behind a figure in Chapter 5. Withheld cells come from source strata with fewer than 10 records and are not zero.
+
+```{r}
+#| results: asis
+# Companion tables of all results, in the order of the figures in the text.
+for (id in setdiff(names(RES), character(0))) tab_ex(id)
+```
+
+## A.2 Inputs of the paper and the checks of the inputs {.unnumbered #sec-app-inputs}
+
+The aggregate tables released by the extraction are the starting point of the paper. @tbl-manifest lists each table, its unit and its basis.
+
+```{r}
+#| label: tbl-manifest
+#| tbl-cap: "Aggregate input tables of the paper"
+# The manifest of the aggregate cells released by the extraction (data/manifest.csv).
+mf <- D$manifest; names(mf) <- c("Table", "Unit", "Basis", "Rows")
+tab(mf)
+```
+
+*Note.* *Source:* this study.
+
+## A.3 Where the exhibits of the earlier edition went {.unnumbered #sec-app-map}
+
+Every exhibit of the earlier edition appears in this edition. @tbl-exhibit-map gives its place.
+
+```{r}
+#| label: tbl-exhibit-map
+#| tbl-cap: "Exhibits of the earlier edition and where they are in this edition"
+# The place of each exhibit of the earlier edition (data/exhibit_map.csv).
+em <- read.csv("data/exhibit_map.csv", stringsAsFactors = FALSE)
+tab(data.frame(`Earlier edition` = em$edition3_id, Title = rd(em$title), `This edition` = em$edition4_label, check.names = FALSE))
+```
+
+*Note.* The research questions, the hypotheses, the headline figures, the assumptions, the code map and the revision history are new in this edition. *Source:* this study.
+
+## A.4 Code map {.unnumbered #sec-app-code}
+
+`r run_info()`
+
+{{< include sections/s_codemap.qmd >}}
+
+## A.5 Revision history {.unnumbered #sec-app-revisions}
+
+```{r}
+#| label: tbl-revisions
+#| tbl-cap: "Revision history"
+# Formal revision history of the report.
+tab(data.frame(
+  Edition = 1:EDITION_N,
+  Date = c("21 June 2026", "11 September 2026", "7 November 2026", "19 November 2026", "24 November 2026", "26 November 2026")[1:EDITION_N],
+  `What changed` = c(
+    "First edition.",
+    "Reading edition with a conceptual framework, a rate per registered member (2021 to 2024) and executable derivations.",
+    "Cleaning and analysis code, aggregate cells and figure scripts brought together in one folder; one report in the house layout. Estimates unchanged from the previous edition. The figure of the rate per registered member shows the four years with a member file.",
+    "Rewritten as a paper with an abstract, eight research questions, seven hypotheses, a methods chapter, a discussion and a list of references. Every table and figure of the previous edition is kept and every estimate is unchanged: the 54 companion tables are identical to those of the previous edition. Figures are drawn without an own title and notes, which are now in the captions. No number was corrected.",
+    "Reader language: builder terms and references to builder appendices removed from the reader's text; no number changed.",
+    "English wording revised throughout under the ARC Editorial Standard (substantive prose edit). Numbers, exhibits and pages unchanged."
+  )[1:EDITION_N], check.names = FALSE))
+```
+
+*Note.* Edition 4 is the first edition in this form. *Source:* this study.

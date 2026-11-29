@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use this paper, its code or its tables, please cite the working paper as below."
+type: software
+title: "Typhoid Fever and Gastroenteritis in Indonesia’s Health Insurance, 2015-2024"
+version: "1"
+date-released: 2026-11-29
+url: "https://arcinstitute.or.id/working-papers/7/"
+repository-code: "https://github.com/arc-idn/wp-007-gastro-typhoid"
+license:
+  - CC-BY-4.0
+  - MIT
+authors:
+  - name: "ARC Research Center, Infectious Disease"
+abstract: "Typhoid and paratyphoid fever and other intestinal infections commonly bring people to care in Indonesia. The national health insurance scheme, Jaminan Kesehatan Nasional (JKN), pays for much of the care. Published studies of typhoid fever in Indonesia draw on surveillance sites and hospital series (Mujiyanto et al., 2025; Punjabi et al., 2013). JKN claims add a nationwide view of recorded care, but diagnosis codes on claims cannot establish laboratory confirmation. The study described care recorded in JKN claims for typhoid and paratyphoid fever and other enteric infections from 2015 to 2024. The eight research questions covered people served, service use across the pandemic years, characteristics of people served, care levels, hospital admissions, recorded outcomes and conditions, hospital payment, and estimate reliability."
+keywords:
+  - "JKN Services"
+  - "JKN"
+  - "service utilisation"
+  - "typhoid"
+  - "hospital expenditure"
+  - "claims data"
+preferred-citation:
+  type: report
+  title: "Typhoid Fever and Gastroenteritis in Indonesia’s Health Insurance, 2015-2024"
+  authors:
+    - name: "ARC Research Center, Infectious Disease"
+  institution:
+    name: "ARC Institute"
+  collection-title: "ARC Working Papers"
+  number: "7"
+  volume: 1
+  issue: "2"
+  version: "1"
+  year: 2026
+  month: 11
+  date-published: 2026-11-29
+  url: "https://arcinstitute.or.id/working-papers/7/"
+  license: CC-BY-4.0

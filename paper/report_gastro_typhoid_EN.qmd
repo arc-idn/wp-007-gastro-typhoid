@@ -1,0 +1,109 @@
+---
+title: "Typhoid Fever and Gastroenteritis in Indonesia's Health Insurance, 2015-2024"
+subtitle: "Who is served, which care levels people use, what admissions record and what hospital payments amount to, in the BPJS Kesehatan regular sample"
+author: "ARC Research Center, Infectious Disease"
+date: "2026-11-26"
+date-format: "D MMMM YYYY"
+pagetitle: "Typhoid fever and gastroenteritis in Indonesia's Health Insurance, 2015-2024 | ARC Institute"
+---
+
+```{=html}
+<!--
+==============================================================================
+Typhoid Fever and Gastroenteritis in Indonesia's National Health Insurance (JKN), 2015-2024  (canonical paper, English)
+
+HOW TO RUN IN RSTUDIO
+  1. Open INF-F-01.Rproj (in the parent folder) in RStudio.
+  2. Once per session, name the Python that draws the result figures (it needs numpy, pandas and matplotlib, see py/requirements.txt):
+       Sys.setenv(ARC_FIGURE_PYTHON = "/path/to/python")
+  3. Open this file, analysis/report_gastro_typhoid_EN.qmd, and press Render (or run quarto render report_gastro_typhoid_EN.qmd in the analysis folder).
+     Output: analysis/report_gastro_typhoid_EN.html. The numbers behind every exhibit go to analysis/outputs/ (one csv per result), the
+     figures to analysis/outputs/figures/, one workbook of all tables to analysis/outputs/INF-F-01_Data_Tables.xlsx and the register of every
+     number in the text to analysis/outputs/_numbers.csv.
+     The render reads the aggregate cells in data/, takes about three minutes, and needs no database and no password.
+
+FLOW
+  data/*.csv, data/provenance.json, data/display-context.json   aggregate cells of the regular sample (minimum cell 10), written by R/00_extract.R
+  R/00_extract.R                        database step: needs authorised access, run once, never by the render
+  R/01_setup.R                          packages, Python interpreter, options, ARC style (R/arc_style.R)
+  R/02_load.R                           reads the cells, the display text and the province names
+  R/03_results.R                        the table of each of the 54 results (outputs/<id>.csv and <id>.figure.json)
+  R/04_house.R                          palette, disease names, figure and table helpers
+  R/05_text_helpers.R, R/06_numbers.R   number register of the text
+  R/07_figures.R                        titles and captions of the figures, conceptual diagram
+  py/figures.py (py/reader_language.py) draws the 54 result figures (outputs/figures/<id>.svg)
+  R/08_workbook.R                       companion workbook
+  sections/*.qmd                        the chapters of the paper
+  references.bib, R/apa.csl             the sources and their style
+==============================================================================
+-->
+```
+
+```{r}
+#| label: setup
+#| include: false
+# Setup of the render: stops unless the render runs in the analysis folder (Quarto runs the chunks of a document in the folder of the
+# document), then runs the steps of the paper in order. Reads the aggregate cells in data/; writes only to outputs/.
+stopifnot(file.exists("report_gastro_typhoid_EN.qmd"))
+EDITION_N <- 6                                    # edition number of this render (cover line and revision history)
+source(file.path("R", "01_setup.R"))              # step 1: packages, Python, options, ARC style
+source(file.path("R", "02_load.R"))               # step 2: aggregate cells, display text, province names
+source(file.path("R", "03_results.R"))            # step 3: the table of every result
+source(file.path("R", "04_house.R"))              # step 4: palette, disease names, helpers of the exhibits
+source(file.path("R", "05_text_helpers.R"))       # step 5: number register, run information
+source(file.path("R", "06_numbers.R"))            # step 6: every number quoted in the text, registered once
+source(file.path("R", "07_figures.R"))            # step 7: captions of the figures, conceptual diagram
+source(file.path("R", "08_workbook.R"))           # step 8: companion workbook
+draw_all()                                        # the result figures, drawn by py/figures.py into outputs/figures/
+knitr::opts_chunk$set(dev = "svglite", fig.ext = "svg", fig.align = "center", out.width = "100%")   # vector figures
+```
+
+::: {.edition-line}
+**Edition `r EDITION_N`, 26 November 2026.**
+
+**Author and analysis:** ARC Research Center, Infectious Disease.
+:::
+
+# Abstract {.unnumbered}
+
+**Background.** Typhoid and paratyphoid fever and other intestinal infections commonly bring people to care in Indonesia. The national health insurance scheme, *Jaminan Kesehatan Nasional* (JKN), pays for much of the care. Published studies of typhoid fever in Indonesia draw on surveillance sites and hospital series [@punjabi2013; @mujiyanto2025]. JKN claims add a nationwide view of recorded care, but diagnosis codes on claims cannot establish laboratory confirmation. The study described care recorded in JKN claims for typhoid and paratyphoid fever and other enteric infections from 2015 to 2024. The eight research questions covered people served, service use across the pandemic years, characteristics of people served, care levels, hospital admissions, recorded outcomes and conditions, hospital payment, and estimate reliability.
+
+**Methods.** The study used the regular 1% sample of BPJS Kesehatan claims and the sample weight to produce weighted national projections. The study defined enteric infections as codes A01 to A09 of the tenth revision of the International Classification of Diseases (ICD-10), without cholera, in any diagnosis field. The three mutually exclusive diagnosis groups were, in order, typhoid and paratyphoid fever (A01), unspecified gastroenteritis (A09) and other specified enteric infections (A02 to A08). The study described people served, primary and hospital care use, admissions, death in hospital, and hospital payment based on the verified amount. The study tested whether findings depended on the definition and weights. The descriptive analysis used claims summary cells and assessed the framework hypotheses by description.
+
+**Findings.** For 2024, the sample projects `r N$f01_2024$text` people served for an enteric infection and `r N$a01_2024$text` people served for typhoid and paratyphoid fever (`r N$t11_a01$text`). The number served for typhoid and paratyphoid fever fell from `r N$a01_2019$text` in 2019 to `r N$a01_2021$text` in 2021, then returned to `r N$a01_2024$text` in 2024. Among people served for typhoid and paratyphoid fever, `r N$t12_1859$text` are aged 18 to 59 years and `r N$t12_517$text` are aged 5 to 17 years. Of people served for typhoid and paratyphoid fever, `r N$t14_pbi$text` belong to a subsidised segment, and `r N$i01_java3$text` live in West, Central or East Java. The share using hospital care was `r N$b03_hosp$text` among people served for typhoid and paratyphoid fever, compared with `r N$b02_hosp$text` among all people served for an enteric infection. An admission for typhoid and paratyphoid fever lasts `r N$d01_a01$text` days on average; of the admissions, `r N$c02_sev$text` are classed severe, and `r N$e02_a01$text` end in a recorded death, compared with `r N$e02_a09$text` for unspecified gastroenteritis. Case fatality in hospital is `r N$e03_60$text` at ages 60 years and over and `r N$e04_sev$text` in severity category III. Hospital payment for typhoid and paratyphoid fever was `r N$h02_2024$text` in 2024, and a higher mean payment per record accounts for the whole rise since 2019. Inpatient records account for `r N$h03_inp$text` of hospital payment for enteric infections. Capping weights at the 99th percentile lowers the count of people served for typhoid and paratyphoid fever by `r N$q02_fall99$text` and leaves diagnosis shares nearly unchanged. Age, sex, membership and province are missing for `r N$q05_2022$text` of the 2022 records.
+
+**Interpretation.** **JKN claims describe a large population reaching hospitals for enteric care. Diagnosis codes define the typhoid and paratyphoid fever group, without establishing whether the disease was confirmed.** Claims record diagnoses at billing. The 2024 recorded rate is `r N$i05_2024$text` people served for typhoid and paratyphoid fever per 100,000 registered members. The rate is `r N$rate_ratio$text` times the typhoid incidence measured by culture at a Jakarta site, so the coded group probably includes clinically diagnosed fever of other causes. Case fatality in hospital is a lower bound, the payment covers hospital care only, and the totals depend on the largest weights. Laboratory results for a sample of claims, member counts by segment, province and age, and monthly claims would allow a calibrated estimate of confirmed disease, access and the pandemic course.
+
+**Keywords:** typhoid fever; paratyphoid fever; gastroenteritis; national health insurance; claims data; service utilisation; hospital payment; Indonesia; JKN
+
+{{< include sections/p01_introduction.qmd >}}
+
+{{< include sections/p02_framework.qmd >}}
+
+{{< include sections/p03_data.qmd >}}
+
+{{< include sections/p05_methods.qmd >}}
+
+{{< include sections/p06_results.qmd >}}
+
+{{< include sections/p08_discussion.qmd >}}
+
+{{< include sections/p09_data_required.qmd >}}
+
+{{< include sections/p11_answers.qmd >}}
+
+# References {.unnumbered}
+
+::: {#refs}
+:::
+
+{{< include sections/p10_appendix.qmd >}}
+
+```{r}
+#| label: write-outputs
+#| include: false
+# Closing steps: the register of every number quoted in the text (outputs/_numbers.csv) and the companion workbook
+# (outputs/INF-F-01_Data_Tables.xlsx).
+write_numbers()
+write_workbook()
+```

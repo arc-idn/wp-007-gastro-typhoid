@@ -1,0 +1,17 @@
+# Answers to the research questions {#sec-answers}
+
+**RQ1: How many people were served, and how much does the count depend on the definition?** In 2024, the regular sample projects `r N$f01_2024$text` people served for an enteric infection and `r N$a01_2024$text` people served for typhoid and paratyphoid fever. The count of people served for typhoid and paratyphoid fever returned to the 2019 level after falling in 2020 and 2021. Excluding people with another enteric code retains `r N$f03_excl_share$text` of the group. The first diagnosis field alone would have missed most hospital records.
+
+**RQ2: How did the use of services change across the pandemic years?** Contacts fell in every setting in 2020 and 2021. By 2024, inpatient records for the group exceeded the 2019 level by `r N$a03_inp_pct$text`, while hospital outpatient and primary-care records stayed below the 2019 level.
+
+**RQ3: Who are the people served?** Among people served for typhoid and paratyphoid fever, `r N$t12_1859$text` are aged 18 to 59 years and `r N$t12_517$text` aged 5 to 17 years. Women are `r N$t13_f_a01$text`. Salaried workers and subsidised members are the two largest segments. West Java, Central Java and East Java account for `r N$i01_java3$text` of people served.
+
+**RQ4: Which care levels do people use?** In 2024, `r N$b03_hosp$text` of people served for typhoid and paratyphoid fever used hospital care, against `r N$b02_hosp$text` of all people served. A link to primary care appears in `r N$b04_a01$text` of the hospital records.
+
+**RQ5: What do hospital admissions look like?** Admissions average `r N$d01_a01$text` days, with `r N$c02_sev$text` of admissions classed severe. Private hospitals recorded `r N$c04_priv$text` of the hospital records. Most admissions have no earlier dated enteric discharge in the sample.
+
+**RQ6: Which outcomes and conditions are recorded?** Case fatality in hospital is `r N$e02_a01$text` for typhoid and paratyphoid fever, rising with age and severity, and `r N$e02_a09$text` for unspecified gastroenteritis. Hypertension and diabetes are the conditions recorded most often with typhoid and paratyphoid fever.
+
+**RQ7: How large are the hospital payments?** Hospital payment for typhoid and paratyphoid fever was `r N$h02_2024$text` in 2024, and inpatient records account for `r N$h03_inp$text` of all hospital payment for enteric infections. A higher mean payment per record accounts for the whole rise since 2019.
+
+**RQ8: How far can the estimates be trusted?** Totals depend on the largest weights and fall by `r N$q02_fall99$text` under a cap at the 99th percentile, while diagnosis shares hardly move. Characteristics are missing for most 2022 records, and the member file starts in 2021.
